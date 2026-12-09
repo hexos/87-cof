@@ -30,6 +30,7 @@ config mixin 'mixin'
 	option external_control_ui_path 'ui'
 	option external_control_ui_download_url 'https://github.com/Zephyruso/zashboard/releases/latest/download/dist-cdn-fonts.zip'
 	option external_control_api_secret '001561'
+	option external_control_api_listen '0.0.0.0:9091'
 
 config proxy 'proxy'
 	option enabled '1'
