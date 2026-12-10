@@ -30,19 +30,9 @@ config device
 	option mtu '1492'
 	option mtu6 '1492'
 
-config interface 'Modem_v4'
-	option modem_config '2_1_2'
-	option proto 'dhcp'
-	option defaultroute '1'
-	option metric '11'
-	option ifname 'usb0'
-	option device 'usb0'
-
-config interface 'Modem_v6'
-	option modem_config '2_1_2'
-	option proto 'dhcpv6'
-	option ifname '@Modem_v4'
-	option device '@Modem_v4'
-	option metric '11'
-	option extendprefix '1'
+# Modem_v4 / Modem_v6 由 QModem 在拨号时通过 set_if() 动态创建并接管：
+#   - 接口名取自 /etc/config/qmodem 中 modem-device 的 alias / alias6
+#     （需在设备上设置 alias=Modem_v4、alias6=Modem_v6；该文件不入库）
+#   - proto/metric/ifname/device/防火墙 zone 均由 QModem 运行时写入
+# 此处不再静态定义，避免与 QModem 动态配置冲突导致拨号空转。
 
