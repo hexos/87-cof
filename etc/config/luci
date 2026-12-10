@@ -1,7 +1,7 @@
 
 config core 'main'
 	option lang 'auto'
-	option mediaurlbase '/luci-static/aurora'
+	option mediaurlbase '/luci-static/argon'
 	option resourcebase '/luci-static/resources'
 	option ubuspath '/ubus/'
 
