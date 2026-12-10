@@ -1,9 +1,9 @@
 
-config service 'm28c_ipv6'
+config service 'm87x_ipv6'
 	option enabled '1'
 	option service_name 'cloudflare.com-v4'
-	option lookup_host 'm28c.sharedrive.top'
-	option domain 'm28c@sharedrive.top'
+	option lookup_host 'm87x.sharedrive.top'
+	option domain 'm87x@sharedrive.top'
 	option username 'Bearer'
 	option password '填写 CloudFlare API Token令牌'
 	option use_ipv6 '1'

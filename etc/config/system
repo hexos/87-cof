@@ -1,6 +1,6 @@
 
 config system
-	option hostname 'M28C'
+	option hostname 'M87X'
 	option timezone 'CST-8'
 	option zonename 'Asia/Shanghai'
 	option ttylogin '0'

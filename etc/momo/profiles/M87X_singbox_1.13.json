@@ -26,7 +26,7 @@
     "reverse_mapping": false
   },
   "inbounds": [
-    { "tag":"🌐M28C_组网_SS_IN", "type":"shadowsocks", "listen":"::", "listen_port":50000, "method":"aes-128-gcm", "password":"N7qLw9s_VP4eKx28mRA6zYtF5bCj3HDu", "udp_fragment": true },
+    { "tag":"🌐M87X_组网_SS_IN", "type":"shadowsocks", "listen":"::", "listen_port":50000, "method":"aes-128-gcm", "password":"N7qLw9s_VP4eKx28mRA6zYtF5bCj3HDu", "udp_fragment": true },
     { "tag": "dns-in", "type": "direct", "listen": "::", "listen_port": 5353 },
     { "tag": "fakeip_dns-in", "type": "direct", "listen": "::", "listen_port": 5300 },
     { "tag": "http-in", "type": "http", "listen": "::", "listen_port": 7890 },
