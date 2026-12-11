@@ -43,7 +43,10 @@
           "gh-proxy.com",
           "github.com",
           "githubusercontent.com",
-          "gstatic.com"
+          "gstatic.com",
+          "jsjc.cfd",
+          "908970.xyz",
+          "jsdelivr.net"
         ],
         "action": "route",
         "server": "direct"
