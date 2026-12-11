@@ -876,11 +876,15 @@ set_if()
             dhcp_reload_flag=1
         elif [ "$extend_prefix" = "1" ];then
             uci set network.${interface6_name}.extendprefix=1
-            dhcpv6=$(uci -q get dhcp.${interface6_name})
-            if [ -n "$dhcpv6" ];then
-                uci delete dhcp.${interface6_name}
-                dhcp_reload_flag=1
-            fi
+            # 上游只下发一个 on-link /64，LAN 复用同一段时回程报文需要邻居代理：
+            # 这里保留 extendprefix，但上游接口仍标 master=1 供 odhcpd 做 NDP relay。
+            uci set dhcp.${interface6_name}='dhcp'
+            uci set dhcp.${interface6_name}.interface="${interface6_name}"
+            uci set dhcp.${interface6_name}.master='1'
+            uci set dhcp.${interface6_name}.ignore='1'
+            uci set dhcp.lan.ndp='relay'
+            uci set dhcp.lan.ra_lifetime='1800'
+            dhcp_reload_flag=1
         else
             dhcpv6=$(uci -q get dhcp.${interface6_name})
             if [ -n "$dhcpv6" ];then
