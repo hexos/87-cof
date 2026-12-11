@@ -37,21 +37,6 @@
     ],
     "rules": [
       {
-        "domain_suffix": [
-          "sharedrive.cc",
-          "qingze-quick.top",
-          "gh-proxy.com",
-          "github.com",
-          "githubusercontent.com",
-          "gstatic.com",
-          "jsjc.cfd",
-          "908970.xyz",
-          "jsdelivr.net"
-        ],
-        "action": "route",
-        "server": "direct"
-      },
-      {
         "inbound": "fakeip_dns-in",
         "action": "route",
         "server": "fakeip",
